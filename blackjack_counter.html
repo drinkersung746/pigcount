@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Blackjack Card Counter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 10px; }
+  .panel {
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px auto;
+    max-width: 400px;
+  }
+  button {
+    font-size: 18px;
+    margin: 5px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+  .low { background: #2ecc71; }
+  .mid { background: #f1c40f; }
+  .high { background: #e74c3c; }
+  .reset { background: #7f8c8d; width: 90%; }
+  select {
+    font-size: 16px;
+    padding: 5px;
+  }
+  .value {
+    font-size: 22px;
+    margin: 5px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>🂡 Blackjack Card Counter</h1>
+
+<div class="panel">
+  <div>
+    덱 수:
+    <select id="deckSelect" onchange="resetCount()">
+      <option value="1">1 Deck</option>
+      <option value="2">2 Deck</option>
+      <option value="4">4 Deck</option>
+      <option value="6" selected>6 Deck</option>
+      <option value="8">8 Deck</option>
+    </select>
+  </div>
+
+  <div class="value" id="running">Running Count: 0</div>
+  <div class="value" id="true">True Count: 0</div>
+  <div class="value" id="remain">Remaining Decks: 6</div>
+</div>
+
+<div class="panel">
+  <h3>카드 입력</h3>
+  <button class="low" onclick="addCard(1)">2 3 4 5 6</button><br>
+  <button class="mid" onclick="addCard(0)">7 8 9</button><br>
+  <button class="high" onclick="addCard(-1)">10 J Q K A</button>
+</div>
+
+<div class="panel">
+  <button class="reset" onclick="resetCount()">RESET</button>
+</div>
+
+<script>
+let runningCount = 0;
+let cardsSeen = 0;
+
+function addCard(value) {
+  runningCount += value;
+  cardsSeen++;
+
+  const decks = parseInt(document.getElementById("deckSelect").value);
+  const totalCards = decks * 52;
+  const remainingDecks = Math.max(
+    (totalCards - cardsSeen) / 52,
+    0.5
+  );
+
+  document.getElementById("running").innerText =
+    "Running Count: " + runningCount;
+
+  document.getElementById("true").innerText =
+    "True Count: " + (runningCount / remainingDecks).toFixed(2);
+
+  document.getElementById("remain").innerText =
+    "Remaining Decks: " + remainingDecks.toFixed(2);
+}
+
+function resetCount() {
+  runningCount = 0;
+  cardsSeen = 0;
+
+  const decks = document.getElementById("deckSelect").value;
+
+  document.getElementById("running").innerText = "Running Count: 0";
+  document.getElementById("true").innerText = "True Count: 0";
+  document.getElementById("remain").innerText =
+    "Remaining Decks: " + decks;
+}
+</script>
+
+</body>
+</html>
